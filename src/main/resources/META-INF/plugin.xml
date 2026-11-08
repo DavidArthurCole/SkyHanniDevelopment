@@ -55,66 +55,6 @@
         <localInspection
             language="kotlin"
             groupKey="inspection.group.skyhanni"
-            key="inspection.handleEvent.displayName"
-            bundle="messages.SkyHanniBundle"
-            shortName="HandleEventInspection"
-            enabledByDefault="true"
-            level="WARNING"
-            implementationClass="skyhanni.plugin.areas.event.HandleEventInspection"/>
-
-        <localInspection
-            language="kotlin"
-            groupKey="inspection.group.skyhanni"
-            key="inspection.handleEventVisibility.displayName"
-            bundle="messages.SkyHanniBundle"
-            shortName="HandleEventVisibility"
-            enabledByDefault="true"
-            level="WEAK WARNING"
-            implementationClass="skyhanni.plugin.areas.event.HandleEventVisibilityInspection"/>
-
-        <localInspection
-            language="kotlin"
-            groupKey="inspection.group.skyhanni"
-            key="inspection.missingPrimaryFunction.displayName"
-            bundle="messages.SkyHanniBundle"
-            shortName="MissingPrimaryFunction"
-            enabledByDefault="true"
-            level="WEAK WARNING"
-            implementationClass="skyhanni.plugin.areas.event.primary.MissingPrimaryFunctionInspection"/>
-
-        <localInspection
-            language="kotlin"
-            groupKey="inspection.group.skyhanni"
-            key="inspection.mismatchedPrimaryFunction.displayName"
-            bundle="messages.SkyHanniBundle"
-            shortName="MismatchedPrimaryFunctionName"
-            enabledByDefault="true"
-            level="WARNING"
-            implementationClass="skyhanni.plugin.areas.event.primary.MismatchedPrimaryFunctionInspection"/>
-
-        <localInspection
-            language="kotlin"
-            groupKey="inspection.group.skyhanni"
-            key="inspection.duplicatePrimaryFunction.displayName"
-            bundle="messages.SkyHanniBundle"
-            shortName="DuplicatePrimaryFunction"
-            enabledByDefault="true"
-            level="WARNING"
-            implementationClass="skyhanni.plugin.areas.event.primary.DuplicatePrimaryFunctionInspection"/>
-
-        <localInspection
-            language="kotlin"
-            groupKey="inspection.group.skyhanni"
-            key="inspection.skyHanniModule.displayName"
-            bundle="messages.SkyHanniBundle"
-            shortName="SkyHanniModuleInspection"
-            enabledByDefault="true"
-            level="WARNING"
-            implementationClass="skyhanni.plugin.areas.misc.SkyHanniModuleInspection"/>
-
-        <localInspection
-            language="kotlin"
-            groupKey="inspection.group.skyhanni"
             key="inspection.copyConfigPath.displayName"
             bundle="messages.SkyHanniBundle"
             shortName="CopyConfigPath"

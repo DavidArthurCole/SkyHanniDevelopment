@@ -9,7 +9,6 @@ object SkyHanniIds {
 
     const val NOTIFICATION_GROUP = "SkyHanni Plugin"
 
-    val SKYHANNI_PACKAGE = FqName("at.hannibal2.skyhanni")
     val CONFIG_PACKAGE = FqName("at.hannibal2.skyhanni.config")
 
     private val eventPackage = FqName("at.hannibal2.skyhanni.api.event")
@@ -25,7 +24,6 @@ object SkyHanniIds {
     val REPO_PATTERN = ClassId(repoPatternPackage, Name.identifier("RepoPattern"))
     val REPO_PATTERN_COMPANION = REPO_PATTERN.createNestedClassId(Name.identifier("Companion"))
     val REPO_PATTERN_GROUP = ClassId(repoPatternPackage, Name.identifier("RepoPatternGroup"))
-    val REPO_PATTERN_LIST = ClassId(repoPatternPackage, Name.identifier("RepoPatternList"))
     val REPO_PATTERN_PATTERN = factoryIds("pattern")
     val REPO_PATTERN_LIST_FN = factoryIds("list")
     val REPO_PATTERN_FACTORIES = REPO_PATTERN_PATTERN + REPO_PATTERN_LIST_FN + factoryIds("group") + factoryIds("exclusiveGroup")

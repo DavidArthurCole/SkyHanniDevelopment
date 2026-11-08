@@ -14,21 +14,7 @@ framework.
 
 ### Event Handling
 
-The plugin understands SkyHanni's event system and validates event handler declarations across the project.
-
-**Inspections**
-
-- **Missing `@HandleEvent`** - Flags functions that accept a `SkyHanniEvent` parameter (or match a `@PrimaryFunction` name) without the
-  `@HandleEvent` annotation. A quick fix adds it.
-- **Non-private `@HandleEvent`** - Flags `@HandleEvent` functions that are not explicitly `private`. A quick fix adds the `private`
-  modifier.
-- **Missing `@PrimaryFunction`** - Flags concrete `SkyHanniEvent` subclasses with no `@PrimaryFunction` annotation. Without it, handlers
-  must use the verbose `eventType = ...` argument on every `@HandleEvent`. A quick fix suggests a derived name when one is available and not
-  already taken.
-- **Duplicate `@PrimaryFunction` name** - Flags event classes that share a `@PrimaryFunction` name with another event. The name-to-event
-  mapping is 1:1, so duplicates break handler dispatch.
-- **Mismatched `@PrimaryFunction` name** - Flags `@HandleEvent` functions with an explicit `eventType` whose function name does not match
-  the `@PrimaryFunction` declared on that event class.
+The plugin understands SkyHanni's event system and links event handlers to their events across the project.
 
 **Navigation and hints**
 
@@ -62,14 +48,6 @@ config class hierarchy.
 - **Config path inlay hints** - Displays the resolved config path inline beside each `@ConfigOption` property.
 - **Config path references** - Dotted path strings in migration calls are treated as references, enabling Ctrl+Click navigation to the
   target property.
-
----
-
-### Module Validation
-
-- **Missing `@SkyHanniModule`** - Flags `object` declarations that contain `@HandleEvent` functions or repo patterns without a
-  `@SkyHanniModule` annotation. Also flags `class` declarations that incorrectly carry the annotation, which is only valid on `object`s. A
-  quick fix adds or removes the annotation as appropriate.
 
 ---
 
