@@ -33,7 +33,7 @@ class ConvertConfigToPropertyIntention : KotlinApplicableModCommandAction<KtProp
         val oldInit = element.initializer ?: return
         element.valOrVarKeyword.replace(factory.createValKeyword())
         oldType.replace(factory.createType("$fqn<${oldType.text}>"))
-        element.initializer = factory.createExpression("$fqn.of(${oldInit.text})")
+        oldInit.replace(factory.createExpression("$fqn.of(${oldInit.text})"))
         element.shortenReferences()
     }
 }

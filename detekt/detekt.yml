@@ -28,13 +28,17 @@ style:
     UnusedPrivateProperty: # loops that don't use their iterator
         active: true
         allowedNames: "^(unused|_)$"
-    UseCheckOrError:
-        active: false
     ForbiddenComment: # every TODO gets flagged
         active: false
     DestructuringDeclarationWithTooManyEntries: # too aggressive
         active: true
         maxDestructuringEntries: 5
+
+standard-library:
+    UseCheckOrError:
+        active: false
+    DoubleMutabilityForCollection:
+        active: false
 
 ktlint:
     MaximumLineLength: # ktlint - handled by detekt
@@ -121,8 +125,6 @@ naming:
         active: false
 
 potential-bugs:
-    DoubleMutabilityForCollection: # went crazy about all the mutable collections
-        active: false
     HasPlatformType: # false positives on config get() methods
         active: false
     UnreachableCode:

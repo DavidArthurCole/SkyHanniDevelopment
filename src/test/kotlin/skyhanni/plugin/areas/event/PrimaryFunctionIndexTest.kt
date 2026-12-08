@@ -24,19 +24,21 @@ class PrimaryFunctionIndexTest : SkyHanniTestCase() {
         assertEquals("com.example.FooEvent", PrimaryFunctionIndex.get(project)["onFoo"]?.asFqNameString())
     }
 
-    fun testExcludesAbstractEvent() {
+    fun testIncludesSealedEvent() {
         addStubs(SkyHanniStub.EVENT, SkyHanniStub.MODULE)
         myFixture.addFileToProject(
-            "com/example/AbstractFooEvent.kt",
+            "com/example/SealedFooEvent.kt",
             """
             package com.example
             import at.hannibal2.skyhanni.api.event.SkyHanniEvent
             import at.hannibal2.skyhanni.skyhannimodule.PrimaryFunction
-            @PrimaryFunction("onAbstractFoo")
-            abstract class AbstractFooEvent : SkyHanniEvent()
+            @PrimaryFunction("onSealedFoo")
+            sealed class SealedFooEvent : SkyHanniEvent() {
+                class Pre : SealedFooEvent()
+            }
             """.trimIndent(),
         )
-        assertNull(PrimaryFunctionIndex.get(project)["onAbstractFoo"])
+        assertEquals("com.example.SealedFooEvent", PrimaryFunctionIndex.get(project)["onSealedFoo"]?.asFqNameString())
     }
 
     fun testExcludesEventWithoutAnnotation() {

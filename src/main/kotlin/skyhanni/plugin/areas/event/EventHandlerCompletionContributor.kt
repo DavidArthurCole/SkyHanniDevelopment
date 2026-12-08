@@ -1,5 +1,6 @@
 package skyhanni.plugin.areas.event
 
+import com.intellij.application.options.CodeStyle
 import com.intellij.codeInsight.completion.CompletionContributor
 import com.intellij.codeInsight.completion.CompletionParameters
 import com.intellij.codeInsight.completion.CompletionProvider
@@ -76,17 +77,24 @@ private class StubInsertHandler(private val primaryName: String, private val eve
         val function = elementAtStart.getParentOfType<KtNamedFunction>(strict = false) ?: return
         val eventName = eventClassId.shortClassName.asString()
         val handleEventName = SkyHanniIds.HANDLE_EVENT.shortClassName.asString()
-        val stubText = "@$handleEventName\nfun $primaryName(event: $eventName) {\n\n}"
         val functionStart = function.textRange.startOffset
         val functionEnd = function.textRange.endOffset
+        val lineStart = document.getLineStartOffset(document.getLineNumber(functionStart))
+        val indent = document.charsSequence.subSequence(lineStart, functionStart).takeWhile { it == ' ' || it == '\t' }.toString()
+        val indentOptions = CodeStyle.getIndentOptions(file)
+        val bodyIndent = indent + if (indentOptions.USE_TAB_CHARACTER) "\t" else " ".repeat(indentOptions.INDENT_SIZE)
+        val header = "@$handleEventName\n${indent}fun $primaryName(event: $eventName) {\n$bodyIndent"
+        val stubText = "$header\n$indent}"
         WriteCommandAction.runWriteCommandAction(project) {
             document.replaceString(functionStart, functionEnd, stubText)
+            val caret = document.createRangeMarker(functionStart + header.length, functionStart + header.length)
             documentManager.commitDocument(document)
             val newFile = documentManager.getPsiFile(document) as? KtFile ?: return@runWriteCommandAction
             newFile.ensureImport(SkyHanniIds.HANDLE_EVENT.asSingleFqName())
             newFile.ensureImport(eventClassId.asSingleFqName())
             documentManager.doPostponedOperationsAndUnblockDocument(document)
-            context.editor.caretModel.moveToOffset(functionStart + stubText.indexOfLast { it == '{' } + 2)
+            context.editor.caretModel.moveToOffset(caret.startOffset)
+            caret.dispose()
         }
     }
 }

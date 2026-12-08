@@ -9,6 +9,7 @@ import com.intellij.psi.search.searches.ReferencesSearch
 import com.intellij.psi.util.PsiTreeUtil
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.analyze
+import org.jetbrains.kotlin.idea.base.psi.getOrCreateClassBody
 import org.jetbrains.kotlin.idea.codeinsight.api.applicable.intentions.KotlinApplicableModCommandAction
 import org.jetbrains.kotlin.psi.KtCallExpression
 import org.jetbrains.kotlin.psi.KtClass
@@ -16,7 +17,6 @@ import org.jetbrains.kotlin.psi.KtFunction
 import org.jetbrains.kotlin.psi.KtObjectDeclaration
 import org.jetbrains.kotlin.psi.KtProperty
 import org.jetbrains.kotlin.psi.KtPsiFactory
-import org.jetbrains.kotlin.psi.getOrCreateBody
 import org.jetbrains.kotlin.psi.psiUtil.containingClassOrObject
 import skyhanni.plugin.SkyHanniBundle
 import skyhanni.plugin.api.SkyHanniIds
@@ -105,7 +105,7 @@ class CreateConfigMigrationIntention : KotlinApplicableModCommandAction<KtProper
 
     private fun findOrCreateCompanion(containingClass: KtClass, factory: KtPsiFactory): KtObjectDeclaration {
         val existing = containingClass.companionObjects.firstOrNull()
-        val companion = existing ?: containingClass.getOrCreateBody().let { body ->
+        val companion = existing ?: containingClass.getOrCreateClassBody().let { body ->
             body.addBefore(factory.createObject("companion object {}"), body.rBrace) as KtObjectDeclaration
         }
         if (!companion.hasAnnotation(SkyHanniIds.SKYHANNI_MODULE)) companion.addAnnotation(SkyHanniIds.SKYHANNI_MODULE)
@@ -116,7 +116,7 @@ class CreateConfigMigrationIntention : KotlinApplicableModCommandAction<KtProper
         companion.declarations.filterIsInstance<KtFunction>().firstOrNull { it.name == HANDLER_NAME }?.let { return it }
         val handleEvent = SkyHanniIds.HANDLE_EVENT.asSingleFqName().asString()
         val fixEvent = SkyHanniIds.CONFIG_FIX_EVENT.asSingleFqName().asString()
-        val body = companion.getOrCreateBody()
+        val body = companion.getOrCreateClassBody()
         val function = body.addBefore(
             factory.createFunction("@$handleEvent\nprivate fun $HANDLER_NAME(event: $fixEvent) {}"),
             body.rBrace,

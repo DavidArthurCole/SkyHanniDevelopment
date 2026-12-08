@@ -40,6 +40,6 @@ fun KaSession.resolvesTo(entry: KtAnnotationEntry, id: ClassId): Boolean =
 fun KtModifierListOwner.addAnnotation(id: ClassId, innerText: String? = null): KtAnnotationEntry {
     val inner = innerText?.let { "($it)" }.orEmpty()
     val entry = KtPsiFactory(project).createAnnotationEntry("@${id.asSingleFqName()}$inner")
-    val added = addAnnotationEntry(entry)
+    val added = addAnnotation(entry)
     return (added.shortenReferences() as? KtAnnotationEntry) ?: added
 }

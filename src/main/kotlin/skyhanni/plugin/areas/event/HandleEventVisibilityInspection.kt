@@ -48,6 +48,6 @@ private class MakePrivateFix : KotlinModCommandQuickFix<KtNamedFunction>() {
     override fun getFamilyName() = SkyHanniBundle.message("event.fix.makePrivate")
 
     override fun applyFix(project: Project, element: KtNamedFunction, updater: ModPsiUpdater) {
-        element.addModifier(KtTokens.PRIVATE_KEYWORD)
+        element.addModifierKeyword(KtTokens.PRIVATE_KEYWORD)
     }
 }

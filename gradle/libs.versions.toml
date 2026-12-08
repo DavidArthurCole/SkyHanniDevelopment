@@ -4,18 +4,18 @@ junit = "4.13.2"
 opentest4j = "1.3.0"
 # plugins
 changelog = "2.5.0"
-intelliJPlatform = "2.19.0"
-kotlin = "2.4.21"
+intelliJPlatform = "2.20.1"
+kotlin = "2.5.0"
 kover = "0.9.11"
-qodana = "2026.2.2"
-detekt = "2.0.0-alpha.6"
-benManesVersions = "0.66.0"
+qodana = "2026.2.4"
+detekt = "2.1.1-dae.2.5.0"
+benManesVersions = "0.67.0"
 versionCatalogUpdate = "1.1.2"
 
 [libraries]
 junit = { module = "junit:junit", version.ref = "junit" }
 opentest4j = { module = "org.opentest4j:opentest4j", version.ref = "opentest4j" }
-detektrules-ktlint = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+detektrules-ktlint = { module = "io.github.davidarthurcole.daetekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
 [plugins]
 changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
@@ -23,6 +23,6 @@ intelliJPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "inte
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 qodana = { id = "org.jetbrains.qodana", version.ref = "qodana" }
-detekt = { id = "dev.detekt", version.ref = "detekt" }
+detekt = { id = "io.github.davidarthurcole.daetekt", version.ref = "detekt" }
 benManesVersions = { id = "io.github.ben-manes.versions", version.ref = "benManesVersions" }
 versionCatalogUpdate = { id = "nl.littlerobots.version-catalog-update", version.ref = "versionCatalogUpdate" }

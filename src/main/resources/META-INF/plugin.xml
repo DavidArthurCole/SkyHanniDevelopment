@@ -129,6 +129,10 @@
 
         <psi.referenceContributor
             language="kotlin"
+            implementation="skyhanni.plugin.areas.config.ConfigLinkReferenceContributor"/>
+
+        <psi.referenceContributor
+            language="kotlin"
             implementation="skyhanni.plugin.areas.event.primary.PrimaryFunctionReferenceContributor"/>
 
         <!-- Completion -->

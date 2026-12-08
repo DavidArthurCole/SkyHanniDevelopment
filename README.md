@@ -62,6 +62,8 @@ config class hierarchy.
 - **Config path inlay hints** - Displays the resolved config path inline beside each `@ConfigOption` property.
 - **Config path references** - Dotted path strings in migration calls are treated as references, enabling Ctrl+Click navigation to the
   target property.
+- **Config link field references** - The `field` string in `@ConfigLink(owner = X::class, field = "...")` resolves to the matching
+  property of `X`, with Ctrl+Click navigation, rename and completion of the owner's properties.
 
 ---
 

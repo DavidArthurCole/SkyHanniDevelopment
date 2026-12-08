@@ -15,7 +15,6 @@ import org.jetbrains.kotlin.psi.psiUtil.getStrictParentOfType
 import skyhanni.plugin.api.SkyHanniIds
 import skyhanni.plugin.api.annotation
 import skyhanni.plugin.api.findKtClass
-import skyhanni.plugin.api.isAbstract
 import skyhanni.plugin.api.isSkyHanniEventClass
 import skyhanni.plugin.api.resolvesTo
 import skyhanni.plugin.api.stringArgument
@@ -40,7 +39,6 @@ object PrimaryFunctionIndex {
         return KotlinAnnotationsIndex.Helper.get(shortName, project, scope)
             .mapNotNull { entry ->
                 val klass = entry.getStrictParentOfType<KtClassOrObject>() ?: return@mapNotNull null
-                if (klass.isAbstract()) return@mapNotNull null
                 val classId = klass.getClassId() ?: return@mapNotNull null
                 analyze(klass) {
                     if (!resolvesTo(entry, SkyHanniIds.PRIMARY_FUNCTION) || !isSkyHanniEventClass(klass)) return@analyze null
